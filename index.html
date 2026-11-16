@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurul Amin Rani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Nurul Amin Rani: Erasmus Mundus scholar in Innovative Medicine working across zebrafish genetics, CRISPR-Cas9 and computational biology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: merlot hero band with portrait → white reading column; sections separated by a gold rule and serif heads; merlot footer band. Single light theme by design (wine + white). */
+:root{
+  --merlot:#360A13;
+  --wine:#5E1A26;
+  --gold:#B8925A;
+  --ink:#2B2B2B;
+  --muted:#5E5E5E;
+  --paper:#FFFFFF;
+  --cream:#F6F5F2;
+  --line:#E4E2DE;
+  --tag:#F0EFEC;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+a{color:var(--wine);text-decoration-color:rgba(184,146,90,.6);text-underline-offset:3px}
+a:hover{color:var(--merlot);text-decoration-color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:58px}
+.brand{font-family:var(--display);font-size:20px;font-weight:600;color:var(--merlot);text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap;padding-block:6px;border-bottom:2px solid transparent}
+.nav ul a:hover{color:var(--wine);border-bottom-color:var(--gold)}
+
+/* hero */
+.hero{background:var(--merlot);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(184,146,90,.25)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:72px 80px;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(42px,6.4vw,74px);line-height:1.02;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.hero .lede{font-size:18px;line-height:1.55;color:rgba(255,255,255,.88);max-width:34em;margin:0 0 10px}
+.hero .loc{font-size:14px;color:rgba(255,255,255,.7);margin:0 0 30px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:9px 16px;border-radius:3px;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff;transition:background .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.08);border-color:var(--gold);color:#fff}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:var(--merlot)}
+.btn.solid:hover{background:#C9A36B;color:var(--merlot)}
+.portrait{position:relative;justify-self:end;width:100%;max-width:340px}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold)}
+.portrait img{position:relative;display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.04)}
+
+/* sections */
+section.block{padding-block:84px 12px}
+section.block:last-of-type{padding-bottom:84px}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.head h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,40px);line-height:1.1;color:var(--merlot);margin:0;letter-spacing:-.01em}
+.head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform:translateY(-8px)}
+h3{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.25;color:var(--merlot);margin:0 0 6px;text-wrap:balance}
+h4{font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
+p{margin:0 0 14px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+.about .text p{font-size:17.5px;line-height:1.7;max-width:36em}
+.about .text p:first-child::first-letter{font-family:var(--display);float:left;font-size:64px;line-height:.9;padding:6px 10px 0 0;color:var(--merlot)}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45}
+.about figure img{width:100%;height:auto;display:block;border-radius:2px}
+
+/* research */
+.project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;padding-block:36px;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project.flip .media{order:-1}
+.project .media img{width:100%;height:auto;display:block;border-radius:2px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--merlot);background:var(--tag);padding:3px 9px;border-radius:2px;margin-bottom:12px}
+.did{list-style:none;padding:0;margin:0 0 16px}
+.did li{position:relative;padding-left:20px;margin-bottom:6px}
+.did li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--gold)}
+.outcome{background:var(--cream);border-left:2px solid var(--gold);padding:14px 18px;font-size:15.5px;margin:0}
+.outcome b{color:var(--merlot);font-weight:600}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.theme{background:var(--cream);padding:30px;border-radius:2px;display:flex;flex-direction:column;min-width:0}
+.theme p{font-size:15.5px}
+.pipeline{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:4px 0 18px;font-size:13px}
+.pipeline span{background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:2px}
+.pipeline i{color:var(--gold);font-style:normal}
+.kv{font-size:14.5px;margin:0 0 8px}
+.kv b{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.earlier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.earlier article{border-top:2px solid var(--merlot);padding-top:18px;min-width:0}
+.earlier h3{font-size:19px}
+.earlier p{font-size:15px}
+.mono{font-family:var(--mono);font-size:.9em}
+
+/* publications */
+.pubs{list-style:none;padding:0;margin:0 0 40px;counter-reset:pub}
+.pubs li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pubs li:first-child{border-top:1px solid var(--line)}
+.yr{font-family:var(--mono);font-size:14px;color:var(--wine);font-variant-numeric:tabular-nums;padding-top:2px}
+.pt{font-family:var(--display);font-size:19px;line-height:1.35;color:var(--ink);margin:0 0 6px;font-weight:500}
+.au{font-size:14.5px;color:var(--muted);margin:0 0 4px}
+.au b{color:var(--merlot);font-weight:600}
+.jr{font-size:14.5px;margin:0}
+.jr i{color:var(--ink)}
+.doi{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.flag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--merlot);color:#fff;padding:2px 7px;border-radius:2px;margin-left:8px;vertical-align:2px}
+.flag.gold{background:var(--gold);color:var(--merlot)}
+.pubnote{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:-14px 0 30px;font-size:14.5px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.sg{margin-bottom:22px}
+.sg h5{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-size:13.5px;background:var(--tag);color:var(--merlot);padding:4px 11px;border-radius:2px}
+.tags.out span{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.longskill{font-size:14.5px;background:var(--cream);padding:14px 16px;border-radius:2px;margin:0}
+
+/* awards / leadership / education */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.list{list-style:none;padding:0;margin:0 0 30px}
+.list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li .yr{font-size:13.5px}
+.list strong{color:var(--merlot);font-weight:600}
+.list small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
+.role{padding:18px 0;border-bottom:1px solid var(--line)}
+.role:first-of-type{border-top:1px solid var(--line)}
+.role h3{font-size:19px;margin-bottom:2px}
+.role .meta{margin-bottom:8px}
+.role p{font-size:15px;margin:0}
+.role .rec{font-size:14px;color:var(--muted);margin-top:8px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.edu article{border-top:2px solid var(--merlot);padding-top:18px;min-width:0}
+.edu h3{font-size:20px}
+.edu p{font-size:15px;margin:0 0 4px}
+.edu .note{font-size:14px;color:var(--muted)}
+.erasmus{margin-top:22px;font-size:15px;color:var(--muted)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:440px}
+.gallery img{width:100%;height:auto;display:block;border-radius:2px}
+.gallery figure{display:flex;flex-direction:column;min-width:0}
+
+/* footer */
+footer{background:var(--merlot);color:rgba(255,255,255,.88);margin-top:84px}
+footer .wrap{padding-block:64px 40px}
+footer h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,42px);color:#fff;margin:0 0 14px}
+footer p{max-width:34em;color:rgba(255,255,255,.82)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 28px}
+.mail a{font-family:var(--mono);font-size:17px;color:#fff;text-decoration-color:var(--gold)}
+.copy{font-family:var(--body);font-size:13px;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:3px;cursor:pointer}
+.copy:hover{background:rgba(184,146,90,.12)}
+.fine{border-top:1px solid rgba(184,146,90,.3);margin-top:44px;padding-top:20px;font-size:13px;color:rgba(255,255,255,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (max-width:860px){
+  .hero .wrap,.about,.project,.themes,.earlier,.skills,.cols,.edu{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:44px;padding-block:52px 64px}
+  .portrait{justify-self:start;max-width:260px}
+  .project.flip .media{order:0}
+  .about{gap:36px}
+  .cols,.skills{gap:8px}
+  .gallery{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .brand{display:none}
+  .nav ul{margin-left:0}
+  .pubs li,.list li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .facts li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .theme{padding:22px}
+  section.block{padding-top:64px}
+}
+</style>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23360A13%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2216%22 fill=%22%23B8925A%22 text-anchor=%22middle%22%3ENR%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Nurul Amin Rani</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Erasmus Mundus Scholar · Innovative Medicine</p>
+      <h1>Nurul Amin <em>Rani</em></h1>
+      <p class="lede">Master's student in Medical Science and Bioengineering, working across zebrafish genetics, CRISPR-Cas9, molecular techniques and computational biology.</p>
+      <p class="loc">University of Tartu, Estonia · Uppsala University, Sweden</p>
+      <div class="links">
+        <a class="btn solid" href="https://scholar.google.com/citations?hl=en&amp;user=9SU5aNIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Nurul-Rani-2" target="_blank" rel="noopener">ResearchGate</a>
+        <a class="btn" href="https://www.linkedin.com/in/aminnurul/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#contact">Email</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="images/portrait.jpg" alt="Portrait of Nurul Amin Rani" width="900" height="1349">
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="head"><h2>About</h2></div>
+    <div class="about">
+      <div class="text">
+        <p>I am an Erasmus Mundus scholar in Innovative Medicine, currently completing my MSc at the University of Tartu after a year at Uppsala University and SciLifeLab. My work combines wet-lab genetics with computational biology. At Uppsala, I used CRISPR-Cas9 knockouts in zebrafish to functionally test GWAS candidate genes for cardiac valve disease, and found evidence for roles of two of the six genes tested. Before that, I built immunoinformatics and in silico drug design pipelines that led to several publications on vaccine candidates against viruses including varicella-zoster, monkeypox and HTLV.</p>
+        <p>I am interested in connecting experimental and computational approaches to understand the mechanisms of disease and turn them into practical biomedical solutions.</p>
+        <ul class="facts">
+          <li><span>Now</span><div>MSc in Innovation in Bioengineering, University of Tartu (expected June 2027)</div></li>
+          <li><span>Previously</span><div>MSc in Medical Science, Uppsala University &amp; SciLifeLab</div></li>
+          <li><span>Methods</span><div>Zebrafish CRISPR knockouts, fluorescence imaging, scRNA-seq, immunoinformatics, molecular design and detection</div></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="images/zebrafish-facility.jpg" alt="Nurul Amin Rani in a lab coat in front of zebrafish tank racks" width="1100" height="1156" loading="lazy">
+        <figcaption>In the zebrafish facility at Uppsala University, 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research">
+  <div class="wrap">
+    <div class="head"><h2>Research</h2></div>
+
+    <article class="project">
+      <div>
+        <span class="badge">Wet lab · Functional genomics</span>
+        <h3>Functional validation of novel risk genes for cardiac valve disease in zebrafish</h3>
+        <p class="meta">Feb – Aug 2026 · Uppsala University &amp; SciLifeLab · PI: Marcel den Hoed</p>
+        <ul class="did">
+          <li>Generated CRISPR-Cas9 knockouts of six GWAS-identified candidate genes</li>
+          <li>Zebrafish breeding, embryo maintenance and microinjection</li>
+          <li>Fluorescence microscopy and high-throughput imaging of the developing heart</li>
+          <li>Quantitative image analysis and morphological assessment</li>
+        </ul>
+        <p class="outcome"><b>Outcome:</b> two of the six candidate genes showed promising results, with evidence suggesting a functional role for one gene involved in inflammatory signalling and another involved in protein processing.</p>
+      </div>
+      <figure class="media">
+        <img src="images/talk-cardiac.jpg" alt="Nurul Amin Rani presenting slides on cardiac valve disease in a lecture hall" width="1280" height="826" loading="lazy">
+        <figcaption>Presenting the cardiac valve project at Uppsala University.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project flip">
+      <div>
+        <span class="badge">Computational · Single-cell genomics</span>
+        <h3>Evaluating kNN and scANVI models for single-cell reference construction in gastric cancer</h3>
+        <p class="meta">Nov 2025 – Jan 2026 · Uppsala University &amp; SciLifeLab · PI: Xingchi Chen</p>
+        <p>Built a single-cell RNA-seq reference to study the malignant transformation from intestinal metaplasia to gastric cancer, for use in spatial transcriptomic analysis.</p>
+        <ul class="did">
+          <li>Quality control, normalization and dimensionality reduction</li>
+          <li>Data integration and reference atlas construction</li>
+          <li>Cell-type annotation and evaluation of scANVI and kNN models</li>
+        </ul>
+        <p class="outcome"><b>Outcome:</b> both models gave comparable tissue-level and global cell-type annotations, while detailed annotations showed higher uncertainty. The work contributes to understanding cardia intestinal metaplasia and the early events driving gastric cardia adenocarcinoma.</p>
+      </div>
+      <figure class="media">
+        <img src="images/talk-gastric.jpg" alt="Nurul Amin Rani presenting at an Uppsala University lectern with a diagram of the gastrointestinal tract on screen" width="1400" height="1050" loading="lazy">
+        <figcaption>Presenting the single-cell project at Uppsala University.</figcaption>
+      </figure>
+    </article>
+
+    <div class="themes">
+      <article class="theme">
+        <span class="badge">Research theme · 2021 – 2025</span>
+        <h3>Computational vaccinology</h3>
+        <p>Designing multi-epitope vaccine candidates against viral pathogens with a full immunoinformatics pipeline.</p>
+        <div class="pipeline" aria-label="Pipeline">
+          <span>Epitope prediction</span><i>→</i><span>Antigenicity, allergenicity &amp; toxicity screening</span><i>→</i><span>Construct design</span><i>→</i><span>Structure modelling</span><i>→</i><span>Receptor docking</span><i>→</i><span>Molecular dynamics</span><i>→</i><span>Immune simulation</span>
+        </div>
+        <p class="kv"><b>Pathogens</b>Varicella-zoster virus · monkeypox &amp; related poxviruses · human T-lymphotropic virus · cyprinid herpesviruses 1 &amp; 3 · Chandipura virus · Marburg virus</p>
+        <p class="kv"><b>Published in</b><i>Scientific Reports</i> · <i>Frontiers in Microbiology</i> · <i>PLOS ONE</i> · <i>Microbial Pathogenesis</i> · <i>Vacunas</i></p>
+      </article>
+      <article class="theme">
+        <span class="badge">Research theme · 2023 – 2024</span>
+        <h3>Computer-aided drug design</h3>
+        <p>Identifying drug targets and screening natural and approved compounds against them with docking-based workflows.</p>
+        <div class="pipeline" aria-label="Pipeline">
+          <span>Target identification</span><i>→</i><span>Virtual screening</span><i>→</i><span>Molecular docking</span><i>→</i><span>Molecular dynamics</span>
+        </div>
+        <p class="kv"><b>Applications</b>Drug targets in <i>Cryptococcus gattii</i> · anticancer natural compounds against metastasis and angiogenesis · antifungal flavonoids against rice blast (<i>Magnaporthe oryzae</i>) · monkeypox therapeutics</p>
+        <p class="kv"><b>Published in</b><i>Informatics in Medicine Unlocked</i> · <i>Journal of Biomolecular Structure and Dynamics</i> · <i>PLOS ONE</i></p>
+      </article>
+    </div>
+
+    <div class="earlier">
+      <article>
+        <h4>Undergraduate research · Sylhet Agricultural University</h4>
+        <h3>Isolation and molecular identification of <i>Lysinibacillus sphaericus</i> from the Sylhet region</h3>
+        <p class="meta">Sep 2023 – Feb 2024 · Supervisor: <a href="https://www.sau.ac.bd/department/faculty_profile/526" target="_blank" rel="noopener">Dr. Kazi Mohammad Ali Zinnah</a></p>
+        <p>Bacterial isolation, biochemical tests, DNA extraction, toxin gene identification, PCR, gel electrophoresis and 16S rRNA amplification. Identified a mosquitocidal strain and deposited its sequence in NCBI GenBank (<a class="mono" href="https://www.ncbi.nlm.nih.gov/nuccore/PX374569.1" target="_blank" rel="noopener">PX374569.1</a>).</p>
+      </article>
+      <article>
+        <h4>Undergraduate research · Sylhet Agricultural University</h4>
+        <h3><i>Sphagneticola trilobata</i> extract: phytochemistry, antibacterial and mosquito larvicidal activity</h3>
+        <p class="meta">Oct 2023 – Mar 2024 · Supervisor: Dr. Kazi Mohammad Ali Zinnah</p>
+        <p>Plant extraction, qualitative and quantitative phytochemical tests, antibacterial assays, mosquito identification, larvicidal testing and probit analysis. A gelatin-based formulation reached an LC<sub>50</sub> of 0.4 mL (0.8%) in 50 mL of water, supporting its use as an eco-friendly mosquito control agent. Won the Best Oral Presentation Award at ICAAR 2024.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="wrap">
+    <div class="head"><h2>Publications</h2></div>
+    <p class="pubnote"><span>Full and up-to-date list on <a href="https://scholar.google.com/citations?hl=en&amp;user=9SU5aNIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</span></p>
+
+    <h4>Research articles</h4>
+    <ol class="pubs">
+      <li><span class="yr">2025</span><div>
+        <p class="pt">Development of a novel multi-epitope vaccine candidate for Marburg virus applying advanced immunoinformatics strategies: a computational analysis</p>
+        <p class="au">Mashrur MN, Hoque MN, Hasnat S, Saikat SH, Hasan MM, Hridy FK, <b>Rani NA</b>, Azam FMS</p>
+        <p class="jr"><i>Vacunas</i> 26(3), 500461 · <a class="doi" href="https://doi.org/10.1016/j.vacun.2025.500461" target="_blank" rel="noopener">10.1016/j.vacun.2025.500461</a></p>
+      </div></li>
+      <li><span class="yr">2024</span><div>
+        <p class="pt">Development of multi epitope subunit vaccines against emerging carp viruses Cyprinid herpesvirus 1 and 3 using immunoinformatics approach<span class="flag">First author</span></p>
+        <p class="au"><b>Rani NA</b>, Robin TB, Prome AA, Ahmed N, Moin AT, Patil RB, … Zinnah KMA</p>
+        <p class="jr"><i>Scientific Reports</i> 14(1), 11783 · <a class="doi" href="https://doi.org/10.1038/s41598-024-61074-7" target="_blank" rel="noopener">10.1038/s41598-024-61074-7</a></p>
+      </div></li>
+      <li><span class="yr">2024</span><div>
+        <p class="pt">In-silico formulation of a next-generation polyvalent vaccine against multiple strains of monkeypox virus and other related poxviruses</p>
+        <p class="au">Moin AT, <b>Rani NA</b>, Patil RB, Robin TB, Ullah MA, Rahim Z, … Islam NN</p>
+        <p class="jr"><i>PLOS ONE</i> 19(5), e0300778 · <a class="doi" href="https://doi.org/10.1371/journal.pone.0300778" target="_blank" rel="noopener">10.1371/journal.pone.0300778</a></p>
+      </div></li>
+      <li><span class="yr">2024</span><div>
+        <p class="pt">Antifungal plant flavonoids identified in silico with potential to control rice blast disease caused by <i>Magnaporthe oryzae</i></p>
+        <p class="au">Moin AT, Robin TB, Patil RB, <b>Rani NA</b>, Prome AA, Sakif TI, … Islam NN</p>
+        <p class="jr"><i>PLOS ONE</i> 19(4), e0301519 · <a class="doi" href="https://doi.org/10.1371/journal.pone.0301519" target="_blank" rel="noopener">10.1371/journal.pone.0301519</a></p>
+      </div></li>
+      <li><span class="yr">2023</span><div>
+        <p class="pt">Designing a polyvalent vaccine targeting multiple strains of varicella zoster virus using integrated bioinformatics approaches<span class="flag">First author</span></p>
+        <p class="au"><b>Amin Rani N</b>, … Robin TB, Zubair T, Nawal N, … Islam NN</p>
+        <p class="jr"><i>Frontiers in Microbiology</i> 14, 1291868 · <a class="doi" href="https://doi.org/10.3389/fmicb.2023.1291868" target="_blank" rel="noopener">10.3389/fmicb.2023.1291868</a></p>
+      </div></li>
+      <li><span class="yr">2023</span><div>
+        <p class="pt">An immunoinformatics and extended molecular dynamics approach for designing a polyvalent vaccine against multiple strains of human T-lymphotropic virus (HTLV)</p>
+        <p class="au">Moin AT, <b>Rani NA</b>, … Robin TB, Nawal N, … Shohael AM</p>
+        <p class="jr"><i>PLOS ONE</i> 18(9), e0287416 · <a class="doi" href="https://doi.org/10.1371/journal.pone.0287416" target="_blank" rel="noopener">10.1371/journal.pone.0287416</a></p>
+      </div></li>
+      <li><span class="yr">2023</span><div>
+        <p class="pt">Identification of novel drug targets and screening potential drugs against <i>Cryptococcus gattii</i>: an in silico approach</p>
+        <p class="au">Robin TB, <b>Rani NA</b>, Ahmed N, Prome AA, Bappy MNI, Ahmed F</p>
+        <p class="jr"><i>Informatics in Medicine Unlocked</i> 38, 101222 · <a class="doi" href="https://doi.org/10.1016/j.imu.2023.101222" target="_blank" rel="noopener">10.1016/j.imu.2023.101222</a></p>
+      </div></li>
+      <li><span class="yr">2023</span><div>
+        <p class="pt">A reverse docking approach to explore the anticancer potency of natural compounds by interfering metastasis and angiogenesis</p>
+        <p class="au">Prome AA, Robin TB, Ahmed N, <b>Rani NA</b>, Ahmad I, Patel H, … Zinnah KMA</p>
+        <p class="jr"><i>Journal of Biomolecular Structure and Dynamics</i>, 1–16 · <a class="doi" href="https://doi.org/10.1080/07391102.2023.2240895" target="_blank" rel="noopener">10.1080/07391102.2023.2240895</a></p>
+      </div></li>
+      <li><span class="yr">2022</span><div>
+        <p class="pt">Immunoinformatics approach for designing a universal multiepitope vaccine against Chandipura virus</p>
+        <p class="au">Banik A, Sinha S, Ahmed SR, Chowdhury MMH, Mukta S, Ahmed N, <b>Rani NA</b></p>
+        <p class="jr"><i>Microbial Pathogenesis</i> 162, 105358 · <a class="doi" href="https://doi.org/10.1016/j.micpath.2021.105358" target="_blank" rel="noopener">10.1016/j.micpath.2021.105358</a></p>
+      </div></li>
+    </ol>
+
+    <h4>Reviews</h4>
+    <ol class="pubs">
+      <li><span class="yr">2024</span><div>
+        <p class="pt">Microbial and phytochemical approaches to mosquito control: a review focusing on <i>Lysinibacillus sphaericus</i> and <i>Sphagneticola trilobata</i><span class="flag">First author</span></p>
+        <p class="au"><b>Rani NA</b>, Robin TB, Hossain FMA, Hasanuzzaman M, Zinnah KMA</p>
+        <p class="jr"><i>Journal of the Sylhet Agricultural University</i> 11(2), 19–28 · <a class="doi" href="https://doi.org/10.3329/jsau.v11i2.82715" target="_blank" rel="noopener">10.3329/jsau.v11i2.82715</a></p>
+      </div></li>
+      <li><span class="yr">2024</span><div>
+        <p class="pt">A review on computational studies and bioinformatics analysis of potential drugs against monkeypox virus</p>
+        <p class="au">Hossain FMA, Bappy MNI, Robin TB, Ahmad I, Patel H, Jahan N, <b>Rani NA</b>, … Zinnah KMA</p>
+        <p class="jr"><i>Journal of Biomolecular Structure and Dynamics</i> 42(12), 6091–6107 · <a class="doi" href="https://doi.org/10.1080/07391102.2023.2231542" target="_blank" rel="noopener">10.1080/07391102.2023.2231542</a></p>
+      </div></li>
+    </ol>
+
+    <h4>Conference presentations</h4>
+    <ol class="pubs">
+      <li><span class="yr">2024</span><div>
+        <p class="pt">Assessment of the plant extract of <i>Sphagneticola trilobata</i>: phytochemical profile, antibacterial activity and mosquito larvicidal efficacy<span class="flag gold">Best Oral Presentation</span></p>
+        <p class="jr">Oral · International Conference on Advanced Agricultural Research (ICAAR 2024), Sylhet Agricultural University</p>
+      </div></li>
+      <li><span class="yr">2023</span><div>
+        <p class="pt">Isolation and characterization of <i>Lysinibacillus sphaericus</i> from the Sylhet region and their toxicity against dengue vector mosquitoes (<i>Aedes</i> spp.)</p>
+        <p class="jr">Poster · BCSIR Congress 2023, Golden Jubilee, Bangladesh Council of Scientific and Industrial Research</p>
+      </div></li>
+      <li><span class="yr">2022</span><div>
+        <p class="pt">Development of multi-epitope subunit vaccines against emerging carp viruses Cyprinid herpesvirus 1 and 3 using an immunoinformatics approach</p>
+        <p class="jr">Poster · 2nd International Conference on Sustainable Fisheries</p>
+      </div></li>
+      <li><span class="yr">2022</span><div>
+        <p class="pt">Production of single cell protein from food waste</p>
+        <p class="jr">Poster · National Seminar on Biotechnology for Sustainable Development Goals 2022, Jagannath University, Dhaka</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div>
+        <h4>Wet lab</h4>
+        <div class="sg"><h5>Zebrafish &amp; genome editing</h5><div class="tags"><span>CRISPR-Cas9 knockout</span><span>Microinjection</span><span>Zebrafish breeding &amp; husbandry</span><span>Fluorescence microscopy</span><span>High-throughput imaging (VAST BioImager)</span></div></div>
+        <div class="sg"><h5>Molecular biology &amp; cloning</h5><div class="tags"><span>DNA isolation</span><span>PCR &amp; colony PCR</span><span>Gel electrophoresis</span><span>Plasmid miniprep</span><span>Bacterial transformation</span><span>Yeast transformation</span><span>Golden Gate multigene assembly</span></div></div>
+        <div class="sg"><h5>Microbiology &amp; vector biology</h5><div class="tags"><span>Bacterial isolation &amp; biochemical identification</span><span>Mosquito larvicidal &amp; toxicity assays</span></div></div>
+      </div>
+      <div>
+        <h4>Computational</h4>
+        <div class="sg"><h5>In silico vaccine design</h5><p class="longskill">Full immunoinformatics pipeline: epitope prediction, antigenicity, allergenicity and toxicity screening, multi-epitope construct design, structure modelling and validation, docking with immune receptors, molecular dynamics and immune simulation.</p></div>
+        <div class="sg"><h5>In silico drug design</h5><div class="tags"><span>Target identification</span><span>Virtual screening</span><span>Molecular docking</span></div></div>
+        <div class="sg"><h5>Molecular design</h5><div class="tags"><span>Guide RNA design</span><span>Primer design</span></div></div>
+        <div class="sg"><h5>Data analysis</h5><div class="tags"><span>Single-cell RNA-seq analysis</span><span>Quantitative image analysis</span></div></div>
+      </div>
+      <div>
+        <h4>Software</h4>
+        <div class="tags out"><span>Benchling</span><span>R</span><span>GraphPad Prism</span><span>CRISPOR</span><span>Fiji / ImageJ</span><span>PyMOL</span><span>BIOVIA Discovery Studio</span><span>BLAST</span><span>ClusPro</span><span>C-ImmSim</span></div>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <div class="tags out"><span>Bengali · native</span><span>English · fluent (IELTS 7.5)</span><span>Urdu · spoken</span><span>Arabic · reading</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="awards">
+  <div class="wrap">
+    <div class="head"><h2>Awards &amp; Honours</h2></div>
+    <div class="cols">
+      <div>
+        <h4>Scholarships &amp; fellowships</h4>
+        <ul class="list">
+          <li><span class="yr">2025</span><div><strong>Erasmus Mundus Joint Master's Scholarship</strong>, Innovative Medicine (IMIM)<small>Fully funded by the European Union. Also offered a fully funded Erasmus Mundus scholarship in Marine Biotechnology the same year.</small></div></li>
+          <li><span class="yr">2025</span><div><strong>National Science and Technology (NST) Fellowship</strong><small>Ministry of Science and Technology, Bangladesh</small></div></li>
+        </ul>
+        <h4>Research awards</h4>
+        <ul class="list">
+          <li><span class="yr">2024</span><div><strong>Best Oral Presentation Award</strong><small>Veterinary, Biomedical Science, Biotechnology &amp; Bioinformatics category, International Conference on Advanced Agricultural Research, Sylhet Agricultural University</small></div></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Innovation &amp; competitions</h4>
+        <ul class="list">
+          <li><span class="yr">2022</span><div><strong>Members' Choice Award</strong><small>IAAS Global Project Contest</small></div></li>
+          <li><span class="yr">2021</span><div><strong>Champion, Scientific Case Competition</strong><small>National Agri-Environment Olympiad, IAAS MBSTU</small></div></li>
+          <li><span class="yr">2021</span><div><strong>1st Runner-Up, Biotech Hackathon</strong><small>International Biotech Symposium, Community of Biotechnology</small></div></li>
+          <li><span class="yr">2021</span><div><strong>Finalist, Bikiron Innovation Challenge</strong><small>Smart Children category, organised by GIZ and SREDA</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="leadership">
+  <div class="wrap">
+    <div class="head"><h2>Leadership &amp; Entrepreneurship</h2></div>
+    <div class="cols">
+      <div>
+        <h4>Current</h4>
+        <div class="role">
+          <h3>Co-founder, Dr. Recycle</h3>
+          <p class="meta">2021 – present</p>
+          <p>A start-up turning food waste into bio-fertilizer and poultry feed.</p>
+          <p class="rec">$1,000 Cash Innovation Award and 2nd Runner-Up, Food Frontiers Urban Food System Innovation Challenge 2021 · Regional Finalist, Hult Prize Ankara Impact Summit 2021 · Winner, Business Idea Competition, International Biotech Symposium 2021</p>
+        </div>
+        <div class="role">
+          <h3>Deputy Coordinator, Planning &amp; Development</h3>
+          <p class="meta">2026 – present · Erasmus Mundus Association Bangladesh (EMA-BD) · Remote</p>
+          <p>Helping aspiring scholars in Bangladesh navigate and access European graduate education.</p>
+        </div>
+      </div>
+      <div>
+        <h4>Previous</h4>
+        <ul class="list">
+          <li><span class="yr">2024</span><div><strong>Joint General Secretary</strong><small>Public University Students Association of Zakigonj (PUSAZ), 2024 – 2025</small></div></li>
+          <li><span class="yr">2023</span><div><strong>Head of Public Relations</strong><small>Biotech Club, Sylhet Agricultural University, 2023 – 2024. Connected the club with national and international interdisciplinary institutions.</small></div></li>
+          <li><span class="yr">2023</span><div><strong>Assistant Director of Administration</strong><small>Community of Biotechnology, Bangladesh, 2023 – 2024. Administrative oversight, coordination and communication within and beyond the organization. Previously Administrative Intern, 2021 – 2023.</small></div></li>
+          <li><span class="yr">2022</span><div><strong>Deputy Director</strong><small>Hult Prize at Sylhet Agricultural University, On-campus Round, 2022 – 2023</small></div></li>
+          <li><span class="yr">2021</span><div><strong>Senior Executive Member</strong><small>Sylhet Agricultural University Career Club, 2021 – 2022</small></div></li>
+        </ul>
+      </div>
+    </div>
+    <figure style="margin-top:40px">
+      <img src="images/youth-day-panel.jpg" alt="Event banner for International Youth Day 2021: The Future of Food System, listing Nurul Amin Rony, CEO of Dr. Recycle, as a guest speaker" width="1600" height="582" loading="lazy" style="width:100%;display:block;border-radius:2px">
+      <figcaption>Guest speaker for Dr. Recycle at the International Youth Day panel on the future of food systems, Bangladesh Youth Environmental Initiative, 2021.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="head"><h2>Education</h2></div>
+    <div class="edu">
+      <article>
+        <p class="meta">Aug 2026 – present</p>
+        <h3>MSc in Innovation in Bioengineering</h3>
+        <p>University of Tartu, Estonia</p>
+        <p class="note">Expected June 2027</p>
+      </article>
+      <article>
+        <p class="meta">Aug 2025 – Aug 2026</p>
+        <h3>MSc in Medical Science</h3>
+        <p>Uppsala University, Sweden</p>
+        <p class="note">Research at SciLifeLab</p>
+      </article>
+      <article>
+        <p class="meta">2019 – 2024</p>
+        <h3>BSc in Biotechnology and Genetic Engineering</h3>
+        <p>Sylhet Agricultural University, Bangladesh</p>
+        <p class="note">CGPA 3.81 / 4.00</p>
+      </article>
+    </div>
+    <p class="erasmus">Both master's degrees are part of the Erasmus Mundus Joint Master's Programme in Innovative Medicine (IMIM), fully funded by the European Union.</p>
+
+    <div class="gallery" style="margin-top:48px">
+      <figure>
+        <img src="images/uppsala-ceremony.jpg" alt="Students on stage under the painted dome of the Uppsala University Aula during a graduation ceremony" width="1100" height="1467" loading="lazy">
+        <figcaption>On stage at an Uppsala University graduation ceremony, 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I am happy to hear about research collaborations, positions and opportunities in genetics, genome editing and computational biology.</p>
+    <div class="mail">
+      <a href="mailto:nurul.amin.rani@ut.ee" id="email">nurul.amin.rani@ut.ee</a>
+      <button class="copy" id="copyBtn" type="button">Copy email</button>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://scholar.google.com/citations?hl=en&amp;user=9SU5aNIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Nurul-Rani-2" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="btn" href="https://www.linkedin.com/in/aminnurul/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="fine"><span>© 2026 Nurul Amin Rani</span><span>Tartu, Estonia</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('copyBtn'),t='nurul.amin.rani@ut.ee';
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1800)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+  b.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+
+</body>
+</html>
